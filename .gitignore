@@ -1,2 +1,5 @@
 # 생성된 알림장 파일은 레포에 포함
 # notices/ 폴더는 추적
+
+# 생성 캐시(ElevenLabs PCM)는 올리지 않음
+audio/.cache/
