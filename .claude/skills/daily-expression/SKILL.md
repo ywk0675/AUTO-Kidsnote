@@ -52,8 +52,14 @@ B: Start with better study habits and finish your work on time. ✅
 - 생성 결과는 `audio/.cache/*.pcm`에 캐시 → 재실행·부분 재생성 시 크레딧을 다시 쓰지 않는다. 문장을 고치면 자동으로 그 문장만 새로 뽑힌다.
 - 0.3초 미만 결과는 자동 1회 재시도 후 경고. 경고가 뜬 날짜는 직접 들어보고 `--force --date YYYY-MM-DD`로 다시 뽑는다.
 - 결과 확인: `audio/N월/manifest.json`의 seconds가 3~7초 범위인지, 날짜 수가 md와 같은지.
-- **클라우드 세션(Claude Code on the web)에서는 `api.elevenlabs.io`가 네트워크 정책으로 막혀 있다(403).**
-  로컬(Windows)에서 실행하거나, 환경 설정에서 도메인 허용 + 키 환경변수를 추가한 뒤 돌린다.
+- **클라우드 세션(Claude Code on the web)에서는 기본 환경("Default - trusted network access")이 `api.elevenlabs.io`를 막는다(403).**
+  세션 안에서는 네트워크 정책도, 환경변수도 바꿀 수 없고 브라우저로 elevenlabs.io에 들어갈 수도 없다.
+  클라우드에서 뽑으려면 사용자가 먼저 claude.ai → Code → Environments 에서:
+  1. 네트워크 접근에 `api.elevenlabs.io` 허용(또는 제한 없음)
+  2. 환경변수 `ELEVENLABS_API_KEY` 추가 (키는 elevenlabs.io → Settings → API Keys 에서 발급)
+  을 저장하고 **새 세션**을 열어야 한다. 그 세션에서 `curl -sS -o /dev/null -w "%{http_code}" https://api.elevenlabs.io/v1/voices`
+  가 401(키 없음) 또는 200이면 열린 것. 키는 채팅에 붙여넣지 않는다.
+  로컬(Windows)에서는 아래 두 줄로 바로 된다.
 
 ```bat
 set ELEVENLABS_API_KEY=...
